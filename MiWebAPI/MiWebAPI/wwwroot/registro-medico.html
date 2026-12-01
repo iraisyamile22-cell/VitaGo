@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -14,18 +13,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Estilos vitaGo -->
-    <link rel="stylesheet" href="css/indexStyles.css">
+    <link rel="stylesheet" href="css/indexStyles.css?v=11">
     <link rel="stylesheet" href="css/registro.css">
 
     <!-- Iconos Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <script src="js/warningOffline.js"></script>
-
-
 </head>
 
-<body class="bg-light">
+<body class="bg-white">
 
     <!-- Navbar dinámico -->
     <div id="menu-dinamico"></div>
@@ -33,14 +30,11 @@
     <main class="container vg-page py-4 mt-5 pt-5">
 
         <div class="row justify-content-center">
-            <div class="col-lg-9">
+            <div class="col-12 col-lg-9">
 
-                <div class="card border-0 shadow-sm p-4 p-md-5">
-
+                <div class="card vg-card-green p-4 p-md-5 rounded-4">
 
                     <!-- PANTALLA 1: SELECCIÓN DE CUENTA -->
-
-
                     <section id="pantallaSeleccion">
 
                         <div class="mb-4">
@@ -56,10 +50,9 @@
                         <div class="row g-3">
 
                             <!-- PACIENTE -->
-                            <div class="col-md-6">
-
+                            <div class="col-12 col-md-6">
                                 <button type="button"
-                                        class="tipo-cuenta-card card-paciente text-center"
+                                        class="tipo-cuenta-card card-paciente text-center bg-white"
                                         onclick="seleccionarCuenta('usuario')">
 
                                     <div class="tipo-cuenta-icon">
@@ -73,16 +66,13 @@
                                     <div class="tipo-cuenta-descripcion">
                                         Registro básico
                                     </div>
-
                                 </button>
-
                             </div>
 
                             <!-- MÉDICO -->
-                            <div class="col-md-6">
-
+                            <div class="col-12 col-md-6">
                                 <button type="button"
-                                        class="tipo-cuenta-card card-medico text-center"
+                                        class="tipo-cuenta-card card-medico text-center bg-white"
                                         onclick="seleccionarCuenta('medico')">
 
                                     <div class="tipo-cuenta-icon">
@@ -96,9 +86,7 @@
                                     <div class="tipo-cuenta-descripcion">
                                         Registro profesional
                                     </div>
-
                                 </button>
-
                             </div>
 
                         </div>
@@ -109,58 +97,39 @@
 
                     </section>
 
-
-
                     <!-- PANTALLA 2: FORMULARIO -->
-
-
                     <section id="pantallaFormulario" class="oculto">
 
                         <!-- Regresar -->
                         <button type="button"
                                 class="btn-regresar"
                                 onclick="regresarSeleccion()">
-
                             <i class="bi bi-arrow-left"></i>
                             Cambiar tipo de cuenta
-
                         </button>
 
                         <!-- Encabezado dinámico -->
                         <div class="mb-4">
-
                             <span class="text-uppercase text-muted small fw-bold">
                                 Registro
                             </span>
 
-                            <h1 class="h3 fw-bold text-dark mt-1"
-                                id="tituloFormulario">
-
+                            <h1 class="h3 fw-bold text-dark mt-1" id="tituloFormulario">
                                 Crear cuenta
-
                             </h1>
 
-                            <p class="text-secondary small"
-                               id="descripcionFormulario">
-
+                            <p class="text-secondary small" id="descripcionFormulario">
                                 Completa tus datos para crear tu cuenta en vitaGo.
-
                             </p>
-
                         </div>
 
-
-                        <!-- Mensajes de error / avisos (en vez de alert) -->
+                        <!-- Mensajes de error / avisos -->
                         <div id="mensajeRegistro" class="alert d-none" role="alert"></div>
 
-                        <!-- FORMULARIO
-                             Paciente: POST /api/Pacientes (sp_registrarPaciente) + login automático
-                             Médico:   POST /api/doctores  (sp_crearDoctor, aparece de inmediato en el catálogo) -->
                         <form id="formRegistro" novalidate>
 
                             <!-- Tipo seleccionado oculto -->
                             <input type="hidden" id="tipoUsuario">
-
 
                             <!-- DATOS PERSONALES -->
                             <h6 class="fw-bold text-success mb-3">
@@ -169,13 +138,10 @@
                             </h6>
 
                             <div class="row g-3 mb-3">
-
-                                <div class="col-md-6">
-
-                                    <label for="nombre" class="form-label small text-muted">
+                                <div class="col-12 col-md-6">
+                                    <label for="nombre" class="form-label small text-muted fw-semibold">
                                         Nombre
                                     </label>
-
                                     <input type="text"
                                            class="form-control"
                                            id="nombre"
@@ -183,15 +149,12 @@
                                            autocomplete="given-name"
                                            maxlength="80"
                                            required>
-
                                 </div>
 
-                                <div class="col-md-6">
-
-                                    <label for="apellidos" class="form-label small text-muted">
+                                <div class="col-12 col-md-6">
+                                    <label for="apellidos" class="form-label small text-muted fw-semibold">
                                         Apellidos
                                     </label>
-
                                     <input type="text"
                                            class="form-control"
                                            id="apellidos"
@@ -199,56 +162,41 @@
                                            autocomplete="family-name"
                                            maxlength="120"
                                            required>
-
                                 </div>
-
                             </div>
 
-
                             <div class="row g-3 mb-3">
-
-                                <div class="col-md-6">
-
-                                    <label for="telefono" class="form-label small text-muted">
+                                <div class="col-12 col-md-6">
+                                    <label for="telefono" class="form-label small text-muted fw-semibold">
                                         Teléfono
                                     </label>
-
                                     <input type="tel"
                                            class="form-control"
                                            id="telefono"
                                            placeholder="7710000000"
                                            autocomplete="tel"
                                            maxlength="20">
-
                                 </div>
 
-                                <div class="col-md-6">
-
-                                    <label for="correo" class="form-label small text-muted">
+                                <div class="col-12 col-md-6">
+                                    <label for="correo" class="form-label small text-muted fw-semibold">
                                         Correo electrónico
                                     </label>
-
                                     <input type="email"
                                            class="form-control"
                                            id="correo"
                                            placeholder="correo@ejemplo.com"
                                            autocomplete="email"
                                            required>
-
                                 </div>
-
                             </div>
-
 
                             <!-- CONTRASEÑAS -->
                             <div class="row g-3 mb-4">
-
-                                <div class="col-md-6">
-
-                                    <label for="contrasena" class="form-label small text-muted">
+                                <div class="col-12 col-md-6">
+                                    <label for="contrasena" class="form-label small text-muted fw-semibold">
                                         Contraseña
                                     </label>
-
                                     <input type="password"
                                            class="form-control"
                                            id="contrasena"
@@ -257,19 +205,15 @@
                                            autocomplete="new-password"
                                            placeholder="Crea una contraseña"
                                            required>
-
                                     <small class="text-muted">
                                         Mínimo 8 caracteres.
                                     </small>
-
                                 </div>
 
-                                <div class="col-md-6">
-
-                                    <label for="confirmarContrasena" class="form-label small text-muted">
+                                <div class="col-12 col-md-6">
+                                    <label for="confirmarContrasena" class="form-label small text-muted fw-semibold">
                                         Confirmar contraseña
                                     </label>
-
                                     <input type="password"
                                            class="form-control"
                                            id="confirmarContrasena"
@@ -277,16 +221,10 @@
                                            autocomplete="new-password"
                                            placeholder="Confirma tu contraseña"
                                            required>
-
                                 </div>
-
                             </div>
 
-
-                            <!-- ================================= -->
                             <!-- DATOS EXCLUSIVOS DEL MÉDICO -->
-                            <!-- ================================= -->
-
                             <div id="datosMedico" class="oculto">
 
                                 <hr class="my-4">
@@ -296,22 +234,14 @@
                                     Información profesional
                                 </h6>
 
-
                                 <!-- ESPECIALIDAD Y CÉDULA -->
                                 <div class="row g-3 mb-3">
-
-                                    <div class="col-md-6">
-
-                                        <label for="especialidad" class="form-label small text-muted">
+                                    <div class="col-12 col-md-6">
+                                        <label for="especialidad" class="form-label small text-muted fw-semibold">
                                             Especialidad
                                         </label>
-
                                         <select class="form-select" id="especialidad">
-
-                                            <option value="" selected disabled>
-                                                Selecciona especialidad
-                                            </option>
-
+                                            <option value="" selected disabled>Selecciona especialidad</option>
                                             <option value="Medicina General">Medicina General</option>
                                             <option value="Cardiología">Cardiología</option>
                                             <option value="Neurología">Neurología</option>
@@ -331,35 +261,26 @@
                                             <option value="Traumatología">Traumatología</option>
                                             <option value="Reumatología">Reumatología</option>
                                             <option value="Alergología">Alergología</option>
-
                                         </select>
-
                                     </div>
 
-                                    <div class="col-md-6">
-
-                                        <label for="cedula" class="form-label small text-muted">
+                                    <div class="col-12 col-md-6">
+                                        <label for="cedula" class="form-label small text-muted fw-semibold">
                                             Cédula profesional
                                         </label>
-
                                         <input type="text"
                                                class="form-control"
                                                id="cedula"
                                                maxlength="20"
                                                placeholder="Número de cédula">
-
                                     </div>
-
                                 </div>
 
                                 <div class="row g-3 mb-3">
-
-                                    <div class="col-md-6">
-
-                                        <label for="precio" class="form-label small text-muted">
+                                    <div class="col-12 col-md-6">
+                                        <label for="precio" class="form-label small text-muted fw-semibold">
                                             Precio de consulta (MXN)
                                         </label>
-
                                         <input type="number"
                                                class="form-control"
                                                id="precio"
@@ -367,20 +288,15 @@
                                                max="100000"
                                                step="0.01"
                                                placeholder="Ej. 600">
-
                                     </div>
 
-                                    <div class="col-md-6 d-flex align-items-end">
-
+                                    <div class="col-12 col-md-6 d-flex align-items-end">
                                         <div class="form-check form-switch mb-2">
                                             <input class="form-check-input" type="checkbox" id="consultaOnline">
                                             <label class="form-check-label small" for="consultaOnline">También doy videoconsultas</label>
                                         </div>
-
                                     </div>
-
                                 </div>
-
 
                                 <!-- CONSULTORIO -->
                                 <hr class="my-4">
@@ -390,77 +306,70 @@
                                     Consultorio y horarios
                                 </h6>
 
-
                                 <div class="row g-3 mb-3">
-
-                                    <div class="col-md-6">
-
-                                        <label for="consultorio" class="form-label small text-muted">
+                                    <div class="col-12 col-md-6">
+                                        <label for="consultorio" class="form-label small text-muted fw-semibold">
                                             Consultorio / Clínica
                                         </label>
-
                                         <input type="text"
                                                class="form-control"
                                                id="consultorio"
                                                maxlength="120"
                                                placeholder="Nombre del consultorio">
-
                                     </div>
 
-                                    <div class="col-md-6">
-
-                                        <label for="direccion" class="form-label small text-muted">
+                                    <div class="col-12 col-md-6">
+                                        <label for="direccion" class="form-label small text-muted fw-semibold">
                                             Dirección
                                         </label>
-
                                         <input type="text"
                                                class="form-control"
                                                id="direccion"
                                                maxlength="200"
                                                placeholder="Calle, número y colonia">
-
                                     </div>
-
                                 </div>
 
-
                                 <div class="row g-3 mb-3">
-
-                                    <div class="col-md-6">
-
-                                        <label for="ciudad" class="form-label small text-muted">
+                                    <div class="col-12 col-md-6">
+                                        <label for="ciudad" class="form-label small text-muted fw-semibold">
                                             Ciudad
                                         </label>
-
                                         <input type="text"
                                                class="form-control"
                                                id="ciudad"
                                                maxlength="80"
                                                placeholder="Ej. Tula de Allende">
-
                                     </div>
-
                                 </div>
 
-
-                                <!-- HORARIOS (sp_crearDoctor pide día inicial/final, hora de entrada/salida y duración) -->
-                                <label class="form-label small text-muted">
+                                <!-- HORARIOS -->
+                                <label class="form-label small text-muted fw-semibold">
                                     Horarios de atención
                                 </label>
 
                                 <div class="row g-2 mb-3 align-items-center" id="horarios">
-
                                     <div class="col-6 col-md-3">
                                         <select class="form-select" id="diaInicio" aria-label="Desde el día">
-                                            <option value="1" selected>Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option>
-                                            <option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="7">Domingo</option>
+                                            <option value="1" selected>Lunes</option>
+                                            <option value="2">Martes</option>
+                                            <option value="3">Miércoles</option>
+                                            <option value="4">Jueves</option>
+                                            <option value="5">Viernes</option>
+                                            <option value="6">Sábado</option>
+                                            <option value="7">Domingo</option>
                                         </select>
                                     </div>
 
                                     <div class="col-6 col-md-3">
                                         <select class="form-select" id="diaFin" aria-label="Hasta el día">
-                                            <option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option>
-                                            <option value="4">Jueves</option><option value="5" selected>Viernes</option><option value="6">Sábado</option><option value="7">Domingo</option>
+                                            <option value="1">Lunes</option>
+                                            <option value="2">Martes</option>
+                                            <option value="3">Miércoles</option>
+                                            <option value="4">Jueves</option>
+                                            <option value="5" selected>Viernes</option>
+                                            <option value="6">Sábado</option>
+                                            <option value="7">Domingo</option>
                                         </select>
                                     </div>
 
@@ -474,46 +383,35 @@
 
                                     <div class="col-4 col-md-2">
                                         <select class="form-select" id="duracion" aria-label="Duración de cada cita">
-                                            <option value="20">20 min</option><option value="30" selected>30 min</option>
-                                            <option value="45">45 min</option><option value="60">60 min</option>
+                                            <option value="30" selected>30 min</option>
+                                            <option value="45">45 min</option>
+                                            <option value="60">60 min</option>
                                         </select>
                                     </div>
-
                                 </div>
 
                             </div>
 
-
                             <!-- AVISO -->
-                            <div class="alert alert-light border small mt-4">
-
+                            <div class="alert bg-white border border-success-subtle small mt-4">
                                 <i class="bi bi-info-circle text-success"></i>
-
-                                Verifica que la información ingresada sea correcta
-                                antes de crear tu cuenta.
-
+                                Verifica que la información ingresada sea correcta antes de crear tu cuenta.
                             </div>
-
 
                             <!-- BOTÓN REGISTRAR -->
                             <div class="d-grid gap-2 mt-4">
-
                                 <button type="submit"
                                         id="btnRegistrar"
-                                        class="btn btn-success btn-lg py-2 fw-bold text-white shadow-sm rounded-pill">
-
+                                        class="btn vg-glass-btn vg-glass-green btn-lg py-2 fw-bold">
                                     Crear cuenta
-
                                 </button>
-
                             </div>
 
                         </form>
 
                     </section>
 
-
-                    <!-- PANTALLA 3: REVISA TU CORREO (la muestra js/registro.js al registrarse) -->
+                    <!-- PANTALLA 3: REVISA TU CORREO -->
                     <section id="pantallaCorreo" class="oculto text-center py-4">
 
                         <div style="font-size: 3rem; line-height: 1;" aria-hidden="true">✉️</div>
@@ -531,10 +429,10 @@
                         <div id="mensajeReenvio" class="alert d-none mx-auto" style="max-width: 480px;" role="status"></div>
 
                         <div class="d-flex justify-content-center gap-2 flex-wrap">
-                            <button type="button" id="btnReenviarCorreo" class="btn btn-outline-success rounded-pill px-4">
+                            <button type="button" id="btnReenviarCorreo" class="btn vg-glass-btn vg-glass-light px-4 fw-semibold">
                                 Reenviar correo
                             </button>
-                            <a href="login.html" class="btn btn-success rounded-pill px-4 fw-semibold">
+                            <a href="login.html" class="btn vg-glass-btn vg-glass-green px-4 fw-semibold">
                                 Ir a iniciar sesión
                             </a>
                         </div>
@@ -546,30 +444,17 @@
             </div>
         </div>
 
-
-        <!-- FOOTER -->
-        <footer class="vg-footer text-center py-4 mt-4">
-
-            <p class="vg-footer-brand mb-1">
-                vitaGo
-            </p>
-
-            <p class="vg-footer-copy text-muted small">
-                © 2026 vitaGo Inc. • Medical appointment platform
-            </p>
-
-        </footer>
-
     </main>
 
-
-    <!-- Sesión y helpers de la API (apiFetch, guardarSesion...) -->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Sesión y helpers de la API -->
     <script src="js/auth.js"></script>
-    <!-- Navbar -->
-    <script src="js/navbar.js"></script>
+    <!-- Navbar y Footer dinámicos -->
+    <script src="/js/navbar.js"></script>
+    <script src="/js/footer.js"></script>
     <!-- Registro -->
     <script src="js/registro.js"></script>
-
 
 </body>
 </html>

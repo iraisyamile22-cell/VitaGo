@@ -1,8 +1,6 @@
 ﻿// Página de inicio: saludo, buscador de médicos (sp_buscarMedicos) y tarjetas de resultados
 const COLORES_AVATAR = ["#DBEAFE", "#FDE68A", "#D1FAE5", "#FCE7F3", "#E9D5FF", "#FED7AA"];
-const MEDICOS_INICIALES = 6;   // cuántas tarjetas se ven antes de "Ver más"
 let medicosEncontrados = [];
-let verTodosMedicos = false;
 
 document.addEventListener("DOMContentLoaded", () => {
     mostrarSaludo();
@@ -43,14 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     llenarFechas();
 
     // Los desplegables buscan en cuanto cambian
-    document.getElementById("buscarEspecialidad").addEventListener("change", () => buscarMedicos({ desplazar: false }));
-
-    // "Ver más" / "Ver menos" en la lista de médicos
-    document.getElementById("btnVerMasMedicos").addEventListener("click", () => {
-        verTodosMedicos = !verTodosMedicos;
-        pintarMedicos();
-        if (!verTodosMedicos) document.getElementById("medicos").scrollIntoView({ behavior: "smooth" });
-    });
+    document.getElementById("buscarEspecialidad")?.addEventListener("change", () => buscarMedicos({ desplazar: false }));
 
     conectarModalEspecialidad();
 
@@ -77,6 +68,7 @@ function seleccionarEspecialidad(nombre) {
 // Desplegable de fechas: hoy y los próximos 30 días
 function llenarFechas() {
     const select = document.getElementById("buscarFecha");
+    if (!select) return;
     const hoy = new Date();
     for (let i = 0; i <= 30; i++) {
         const dia = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i);
@@ -99,6 +91,17 @@ function mostrarSaludo() {
     document.getElementById("saludoTexto").textContent =
         `¡${saludoSegunHora()}, ${nombreParaMostrar(usuario)}!`;
     saludo.classList.remove("d-none");
+
+    // Se oculta suavemente después de 4 segundos (4000 ms)
+    setTimeout(() => {
+        saludo.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+        saludo.style.opacity = "0";
+        saludo.style.transform = "translateY(-10px)";
+
+        setTimeout(() => {
+            saludo.classList.add("d-none");
+        }, 600);
+    }, 4000);
 }
 
 // ---------- Desplegable de especialidades (GET /api/especialidades) ----------
@@ -147,7 +150,6 @@ async function buscarMedicos(opciones = {}) {
     if (especialidad) parametros.set("especialidad", especialidad);
 
     contenedor.innerHTML = '<p class="vg-subtle vg-grid-completa">Buscando especialistas...</p>';
-    document.getElementById("btnVerMasMedicos").classList.add("d-none");
     if (desplazar) document.getElementById("medicos").scrollIntoView({ behavior: "smooth" });
 
     try {
@@ -166,7 +168,6 @@ async function buscarMedicos(opciones = {}) {
 
         resumen.textContent = `${medicos.length} ${medicos.length === 1 ? "especialista encontrado" : "especialistas encontrados"}.`;
         medicosEncontrados = medicos;
-        verTodosMedicos = false;
         pintarMedicos();
     } catch (error) {
         console.error(error);
@@ -175,15 +176,9 @@ async function buscarMedicos(opciones = {}) {
     }
 }
 
-// Pinta las tarjetas (solo las primeras MEDICOS_INICIALES si no se pidió "Ver más")
+// Pinta TODOS los médicos encontrados (la paginación la maneja indexEffects.js)
 function pintarMedicos() {
-    const visibles = verTodosMedicos ? medicosEncontrados : medicosEncontrados.slice(0, MEDICOS_INICIALES);
-    document.getElementById("listaMedicos").innerHTML = visibles.map(tarjetaMedico).join("");
-
-    const boton = document.getElementById("btnVerMasMedicos");
-    const sobran = medicosEncontrados.length - MEDICOS_INICIALES;
-    boton.classList.toggle("d-none", sobran <= 0);
-    boton.textContent = verTodosMedicos ? "Ver menos" : `Ver más (${sobran})`;
+    document.getElementById("listaMedicos").innerHTML = medicosEncontrados.map(tarjetaMedico).join("");
 }
 
 function tarjetaMedico(m, i) {
