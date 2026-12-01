@@ -6,97 +6,16 @@
     <title>Reserva tu cita | vitaGo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/indexStyles.css">
+    <link rel="stylesheet" href="/css/indexStyles.css?v=8">
+    <script src="/js/footer.js"></script>
     <script src="js/warningOffline.js"></script>
-
-    <!-- ESTILOS EXCLUSIVOS DE ESTA PÁGINA -->
-        <style>
-            /* --- Animación del Carrusel --- */
-            .paso-carrusel {
-                display: none;
-                animation: slideFade 0.4s ease-in-out;
-            }
-
-                .paso-carrusel.activo {
-                    display: block;
-                }
-
-            @keyframes slideFade {
-                from {
-                    opacity: 0;
-                    transform: translateX(20px);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translateX(0);
-                }
-            }
-
-            /* --- Efecto Cristal para Días y Horarios --- */
-            .btn-cristal-item {
-                background-color: rgba(255, 255, 255, 0.6);
-                backdrop-filter: blur(4px);
-                -webkit-backdrop-filter: blur(4px);
-                border: 1px solid rgba(16, 185, 129, 0.3);
-                color: #4b5563;
-                transition: all 0.25s ease;
-                font-weight: 600;
-            }
-
-                .btn-cristal-item:hover:not(:disabled) {
-                    background-color: rgba(16, 185, 129, 0.15);
-                    border-color: rgba(16, 185, 129, 0.6);
-                    color: #065f46;
-                    transform: translateY(-2px);
-                }
-
-                /* Estado Activo/Seleccionado */
-                .btn-cristal-item.activo {
-                    background-color: rgba(16, 185, 129, 0.8) !important;
-                    backdrop-filter: blur(6px);
-                    -webkit-backdrop-filter: blur(6px);
-                    border: 1px solid rgba(255, 255, 255, 0.5) !important;
-                    color: white !important;
-                    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
-                    transform: scale(1.05);
-                }
-
-                /* Estado Inactivo/Pasado */
-                .btn-cristal-item:disabled {
-                    background-color: rgba(243, 244, 246, 0.4);
-                    border: 1px solid transparent;
-                    color: #9ca3af;
-                    opacity: 0.6;
-                    cursor: not-allowed;
-                }
-
-            /* Botón final de confirmar */
-            .btn-confirmar-cristal {
-                background-color: rgba(16, 185, 129, 0.9);
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-                border: 1px solid rgba(255, 255, 255, 0.4);
-                color: white;
-                font-weight: 700;
-                box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-                transition: all 0.3s ease;
-            }
-
-                .btn-confirmar-cristal:hover {
-                    background-color: rgba(16, 185, 129, 1);
-                    color: white;
-                    transform: translateY(-2px);
-                }
-        </style>
-
 </head>
 <body class="bg-light">
 
     <!-- Menú dinámico -->
     <div id="menu-dinamico"></div>
 
-    <div class="container vg-page py-4 mt-5 pt-4">
+    <div class="container vg-page py-4 mt-5 pt-5">
 
         <!-- Stepper Visual -->
         <div class="d-flex align-items-center gap-2 mb-4">
@@ -113,11 +32,14 @@
 
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-4 gap-3">
-            <div>
+            <div class="min-w-0">
                 <h1 class="h3 fw-bold text-dark mb-1" id="titulo-paso">Selecciona una fecha</h1>
                 <p class="text-muted small mb-0" id="subtituloMedico">Cargando especialista...</p>
             </div>
-            <a href="index.html" id="lnkCancelar" class="btn btn-light border btn-sm rounded-pill px-3 fw-semibold text-muted">← Cancelar</a>
+            <a href="index.html" id="lnkCancelar" class="btn btn-sm vg-glass-btn vg-glass-light px-3 py-2 fw-semibold text-nowrap flex-shrink-0 d-inline-flex align-items-center justify-content-center gap-1">
+                <span>←</span>
+                <span>Cancelar</span>
+            </a>
         </div>
 
         <!-- Mensajes (errores de la API, avisos) -->
@@ -165,10 +87,10 @@
                     <div class="card border-0 shadow-sm p-4 mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h6 class="fw-bold mb-0">Disponibilidad</h6>
-                            <div class="d-flex align-items-center gap-2">
-                                <button type="button" class="btn btn-sm btn-light border rounded-circle" id="btnMesAnterior" style="width: 32px; height: 32px;" aria-label="Mes anterior">&lt;</button>
-                                <span class="fw-bold small px-2" id="nombreMesEtiqueta"></span>
-                                <button type="button" class="btn btn-sm btn-light border rounded-circle" id="btnMesSiguiente" style="width: 32px; height: 32px;" aria-label="Mes siguiente">&gt;</button>
+                            <div class="d-flex align-items-center gap-0">
+                                <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light d-inline-flex align-items-center justify-content-center p-0" id="btnMesAnterior" style="width: 34px; height: 34px;" aria-label="Mes anterior">&lt;</button>
+                                <span class="fw-bold small px-2 text-nowrap" id="nombreMesEtiqueta"></span>
+                                <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light d-inline-flex align-items-center justify-content-center p-0" id="btnMesSiguiente" style="width: 34px; height: 34px;" aria-label="Mes siguiente">&gt;</button>
                             </div>
                         </div>
                         <div>
@@ -176,7 +98,7 @@
                                 <div class="col">L</div><div class="col">M</div><div class="col">X</div>
                                 <div class="col">J</div><div class="col">V</div><div class="col">S</div><div class="col">D</div>
                             </div>
-                            <!-- Grilla del calendario generada por JS (solo se activan los días que atiende el médico) -->
+                            <!-- Grilla del calendario generada por JS -->
                             <div class="row text-center g-2" id="diasCalendario"></div>
                         </div>
                     </div>
@@ -185,9 +107,9 @@
                 <!-- PASO 2: HORARIOS (GET /api/doctores/{id}/slots?fecha=) -->
                 <div id="paso-2" class="paso-carrusel">
                     <div class="card border-0 shadow-sm p-4 mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
                             <h6 class="fw-bold mb-0">¿A qué hora te gustaría?</h6>
-                            <a href="#" data-ir-paso="1" class="text-success small fw-semibold text-decoration-none">← Cambiar día</a>
+                            <a href="#" data-ir-paso="1" class="btn btn-sm vg-glass-btn vg-glass-light px-3 text-nowrap flex-shrink-0">← Cambiar día</a>
                         </div>
                         <p class="text-muted small mb-3" id="etiquetaFechaSeleccionada"></p>
                         <div class="d-flex flex-wrap gap-2" id="contenedorHorarios"></div>
@@ -197,9 +119,9 @@
                 <!-- PASO 3: CONFIRMAR (POST /api/citas) -->
                 <div id="paso-3" class="paso-carrusel">
                     <div class="card border-0 shadow-sm p-4 mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
                             <h6 class="fw-bold mb-0">Último paso</h6>
-                            <a href="#" data-ir-paso="2" class="text-success small fw-semibold text-decoration-none">← Cambiar hora</a>
+                            <a href="#" data-ir-paso="2" class="btn btn-sm vg-glass-btn vg-glass-light px-3 text-nowrap flex-shrink-0">← Cambiar hora</a>
                         </div>
 
                         <label class="text-muted small mb-2" for="modalidad">Modalidad</label>
@@ -212,8 +134,8 @@
                         <textarea id="motivo" class="form-control bg-light border-0 mb-4" rows="3" maxlength="1000" placeholder="Ej. Chequeo de rutina, dolor en el pecho..."></textarea>
 
                         <div class="d-grid">
-                            <button type="button" id="btnConfirmarFinal" class="btn btn-confirmar-cristal btn-lg py-3 rounded-pill">
-                                Confirmar mi cita 
+                            <button type="button" id="btnConfirmarFinal" class="btn vg-glass-btn vg-glass-green btn-lg py-3 fw-bold">
+                                Confirmar mi cita
                             </button>
                         </div>
                         <p class="text-center x-small text-muted mt-2 mb-0">Cancelación gratuita hasta 24 h antes.</p>
@@ -224,6 +146,7 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/auth.js"></script>
     <script src="/js/navbar.js"></script>
     <script src="js/agendar.js"></script>

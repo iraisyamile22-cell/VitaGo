@@ -6,7 +6,8 @@
     --vg-ink: #0f172a;
     --vg-muted: #64748b;
     --vg-line: #e2e8f0;
-    --vg-bg: #f8fafc;
+    --vg-bg: #ffffff;
+    --vg-surface: #f8fafc;
     --vg-radius-lg: 24px;
     --vg-radius-md: 18px;
     --vg-radius-sm: 12px;
@@ -17,18 +18,23 @@
     --vg-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 html, body {
-    background: var(--vg-bg);
+    background-color: #ffffff;
     color: var(--vg-ink);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip; /* Necesario para que position: sticky funcione */
 }
 
 .vg-page {
-    max-width: 1240px;
+    max-width: 1400px;
+    width: 95%;
     margin: 0 auto;
     padding: 32px 24px 80px;
     display: flex;
@@ -43,14 +49,13 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 5%; /* Márgenes porcentuales para abarcar pantalla */
+    padding: 15px 5%;
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--vg-line);
     flex-wrap: wrap;
     gap: 16px;
     box-shadow: var(--vg-shadow-sm);
-    /* Propiedades para que se quede pegada arriba */
     position: sticky;
     top: 0;
     z-index: 1020;
@@ -132,7 +137,9 @@ html, body {
     gap: 12px;
 }
 
-/* buttons */
+/* =========================================
+   BOTONES CON EFECTO CRISTAL TIPO IPHONE
+   ========================================= */
 .vg-btn {
     display: inline-flex;
     align-items: center;
@@ -147,43 +154,126 @@ html, body {
     border: none;
     cursor: pointer;
     white-space: nowrap;
-    transition: var(--vg-transition);
 }
 
-.vg-btn-outline {
-    background: #fff;
-    color: var(--vg-ink);
-    border: 1px solid var(--vg-line);
+.vg-btn-search {
+    height: 56px;
+    padding: 0 2rem;
 }
 
-    .vg-btn-outline:hover {
-        background: #f1f5f9;
-        border-color: #cbd5e1;
-        color: var(--vg-ink);
+.vg-btn,
+.vg-glass-btn,
+.vg-page .btn {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-radius: 999px !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+    .vg-btn::before,
+    .vg-glass-btn::before,
+    .vg-page .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0) 55%);
+        pointer-events: none;
+        border-radius: inherit;
     }
 
-.vg-btn-primary {
-    background: var(--vg-green);
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+/* Cristal Verde (Principales) */
+.vg-btn-primary,
+.vg-glass-green {
+    background: rgba(16, 185, 129, 0.78) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 -1px 2px rgba(4, 120, 87, 0.25), 0 8px 22px rgba(16, 185, 129, 0.28) !important;
 }
 
-    .vg-btn-primary:hover {
-        background: var(--vg-green-dark);
-        color: #fff;
-        transform: translateY(-1px);
-        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+    .vg-btn-primary:hover,
+    .vg-glass-green:hover {
+        background: rgba(5, 150, 105, 0.88) !important;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.68), 0 12px 28px rgba(16, 185, 129, 0.36) !important;
     }
 
+/* Cristal Claro / Neutro (Secundarios y Paginación) */
+.vg-btn-outline,
+.vg-glass-light {
+    background: rgba(255, 255, 255, 0.62) !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.07) !important;
+}
+
+    .vg-btn-outline:hover,
+    .vg-glass-light:hover {
+        background: rgba(241, 245, 249, 0.85) !important;
+        border-color: rgba(16, 185, 129, 0.4) !important;
+        color: #0f172a !important;
+        transform: translateY(-2px);
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 10px 24px rgba(15, 23, 42, 0.1) !important;
+    }
+
+/* Cristal Translúcido sobre el Hero */
+.vg-glass-hero {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.48) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 8px 24px rgba(15, 23, 42, 0.22) !important;
+}
+
+    .vg-glass-hero:hover {
+        background: rgba(255, 255, 255, 0.32) !important;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+    }
+
+/* Cristal Azul adaptable (Módulo Empleados) */
+.vg-page .btn-outline-primary {
+    background: rgba(37, 99, 235, 0.12) !important;
+    color: #1d4ed8 !important;
+    border: 1px solid rgba(37, 99, 235, 0.3) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), 0 6px 16px rgba(37, 99, 235, 0.12) !important;
+    padding: 8px 20px;
+    font-weight: 600;
+}
+
+    .vg-page .btn-outline-primary:hover {
+        background: rgba(37, 99, 235, 0.82) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.45) !important;
+        transform: translateY(-2px);
+    }
+
+/* Cristal Verde adaptable (Módulo Swagger) */
+.vg-page .btn-outline-success {
+    background: rgba(16, 185, 129, 0.12) !important;
+    color: #047857 !important;
+    border: 1px solid rgba(16, 185, 129, 0.32) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), 0 6px 16px rgba(16, 185, 129, 0.12) !important;
+    padding: 8px 20px;
+    font-weight: 600;
+}
+
+    .vg-page .btn-outline-success:hover {
+        background: rgba(16, 185, 129, 0.82) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.45) !important;
+        transform: translateY(-2px);
+    }
 
 /* =========================================
-   HERO BANNER IMAGEN (100% Ancho)
+   HERO BANNER IMAGEN (Respaldo)
    ========================================= */
 .hero-image-banner {
-    position: relative; /* para posicionar el saludo encima de la imagen */
+    position: relative;
     width: 100%;
     height: 350px;
-    background-color: var(--vg-line); /* Color de fondo mientras carga */
+    background-color: var(--vg-line);
     overflow: hidden;
 }
 
@@ -193,14 +283,13 @@ html, body {
         object-fit: cover;
     }
 
-
 /* =========================================
    BARRA DE BÚSQUEDA (100% Ancho)
    ========================================= */
 .search-full-width {
     width: 100%;
     background-color: #ffffff;
-    padding: 2.5rem 5%; /* padding lateral para que no pegue a los bordes */
+    padding: 2.5rem 5%;
     border-bottom: 1px solid var(--vg-line);
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
     margin-bottom: 3rem;
@@ -221,7 +310,7 @@ html, body {
         gap: 12px;
         height: 56px;
         padding: 0 18px;
-        background: var(--vg-bg);
+        background: var(--vg-surface);
         border: 1px solid var(--vg-line);
         border-radius: var(--vg-radius-md);
         transition: var(--vg-transition);
@@ -234,10 +323,9 @@ html, body {
         }
 
     .search-full-width .vg-field-date {
-        flex: 0 0 220px; /* Tamaño fijo preferido para la fecha */
+        flex: 0 0 220px;
     }
 
-/* Iconos e inputs dentro de la barra de búsqueda */
 .vg-icon {
     width: 20px;
     height: 20px;
@@ -268,9 +356,25 @@ html, body {
     flex: none;
 }
 
+select.vg-field-input.vg-field-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding-right: 4px;
+}
+
+.vg-field:has(select) {
+    cursor: pointer;
+}
+
+.vg-field .vg-chevron {
+    pointer-events: none;
+}
 
 /* =========================================
-   FILTROS (Debajo de la barra de búsqueda)
+   FILTROS
    ========================================= */
 .vg-filters {
     display: flex;
@@ -313,9 +417,8 @@ html, body {
     font-weight: 600;
 }
 
-
 /* =========================================
-   SECCIONES Y TARJETAS (Especialidades / Médicos)
+   SECCIONES Y TARJETAS BASE
    ========================================= */
 .vg-section {
     display: flex;
@@ -358,7 +461,7 @@ html, body {
         text-decoration: underline;
     }
 
-/* specialty cards */
+/* Tarjetas de especialidad */
 .vg-specialty-row .col {
     min-width: 160px;
 }
@@ -418,7 +521,91 @@ html, body {
     margin: 0;
 }
 
-/* doctor cards */
+/* =========================================
+   CARRUSEL DE ESPECIALIDADES
+   ========================================= */
+.vg-carousel-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 14px 0 20px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.vg-carousel-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+    width: max-content;
+    animation: vg-carousel-scroll 30s linear infinite;
+    will-change: transform;
+}
+
+.vg-carousel-viewport:hover .vg-carousel-track,
+.vg-carousel-viewport:focus-within .vg-carousel-track,
+.vg-carousel-viewport.is-paused .vg-carousel-track {
+    animation-play-state: paused;
+}
+
+.vg-carousel-track .vg-specialty-card {
+    flex: 0 0 300px;
+    min-width: 300px;
+    min-height: 210px;
+    padding: 28px;
+    gap: 18px;
+    border-radius: 22px;
+    justify-content: center;
+}
+
+.vg-carousel-track .vg-specialty-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+}
+
+    .vg-carousel-track .vg-specialty-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+.vg-carousel-track .vg-specialty-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.vg-carousel-track .vg-specialty-sub {
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+@keyframes vg-carousel-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================
+   TARJETAS DE MÉDICOS (Base + Horizontales + Paginación)
+   ========================================= */
+.vg-doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(290px, calc((100% - 32px) / 3)), 1fr));
+    gap: 16px;
+}
+
+    .vg-doctor-grid > .vg-doctor-card {
+        box-sizing: border-box;
+    }
+
+.vg-grid-completa {
+    grid-column: 1 / -1;
+}
+
 .vg-doctor-card {
     background: #fff;
     border: 1px solid var(--vg-line);
@@ -501,7 +688,7 @@ html, body {
     gap: 16px;
     flex-wrap: wrap;
     padding-top: 4px;
-    border-top: 1px solid var(--vg-bg);
+    border-top: 1px solid var(--vg-surface);
 }
 
     .vg-doctor-details span {
@@ -519,11 +706,102 @@ html, body {
 
     .vg-doctor-actions .vg-btn {
         height: 40px;
-        border-radius: var(--vg-radius-sm);
         flex: 1;
     }
 
-/* footer */
+/* Especialistas cerca de ti: formato horizontal apilado verticalmente */
+#listaMedicos.vg-doctor-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+#listaMedicos .vg-doctor-card {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 28px 36px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+}
+
+#listaMedicos .vg-doctor-top {
+    flex: 1.4;
+    min-width: 260px;
+}
+
+#listaMedicos .vg-doctor-details {
+    flex: 1.1;
+    border-top: none;
+    padding-top: 0;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+#listaMedicos .vg-doctor-actions {
+    flex: 0 0 auto;
+    min-width: 280px;
+    gap: 12px;
+}
+
+#listaMedicos .vg-doctor-card.vg-page-hidden {
+    display: none !important;
+}
+
+#listaMedicos .vg-doctor-card.vg-card-reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+    #listaMedicos .vg-doctor-card.vg-card-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* Barra de paginación */
+.vg-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.vg-page-btn {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+    .vg-page-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none !important;
+    }
+
+.vg-page-info {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
 .vg-footer {
     display: flex;
     align-items: flex-start;
@@ -562,36 +840,14 @@ html, body {
             color: var(--vg-ink);
         }
 
-@media (max-width: 767px) {
-    .vg-page {
-        padding: 16px 16px 60px;
-        gap: 40px;
-    }
-
-    .search-full-width {
-        padding: 1.5rem 16px;
-    }
-
-        .search-full-width .vg-search-row {
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        .search-full-width .vg-field,
-        .search-full-width .vg-field-date {
-            width: 100%;
-            flex: 1 1 auto;
-        }
-}
-
 /* =========================================
    NAVBAR DINÁMICA - BLUR VERDE PISTACHE
    ========================================= */
 .vg-navbar-pistache {
-    position: fixed; /* <-- El secreto está aquí, cambia sticky por fixed */
+    position: fixed;
     top: 15px;
-    left: 0; /* <-- Agrega esto */
-    right: 0; /* <-- Agrega esto para que se mantenga centrado */
+    left: 0;
+    right: 0;
     z-index: 1050;
     width: 95%;
     margin: 0 auto;
@@ -607,7 +863,6 @@ html, body {
     align-items: center;
 }
 
-/* Enlaces del menú dinámico */
 .vg-nav-pistache-links a {
     color: #475569;
     text-decoration: none;
@@ -623,9 +878,8 @@ html, body {
         font-weight: 700;
     }
 
-
 /* =========================================
-   SALUDO AL USUARIO (index, con sesión iniciada)
+   SALUDO AL USUARIO
    ========================================= */
 .vg-greeting {
     position: absolute;
@@ -666,9 +920,8 @@ html, body {
     }
 }
 
-
 /* =========================================
-   VENTANA DE ESPECIALIDAD (index: médicos de una especialidad)
+   VENTANA MODAL DE ESPECIALIDAD
    ========================================= */
 body.vg-modal-abierto {
     overflow: hidden;
@@ -684,9 +937,9 @@ body.vg-modal-abierto {
     padding: 16px;
 }
 
-.vg-modal[hidden] {
-    display: none;
-}
+    .vg-modal[hidden] {
+        display: none;
+    }
 
 .vg-modal-fondo {
     position: absolute;
@@ -749,9 +1002,9 @@ body.vg-modal-abierto {
     flex-shrink: 0;
 }
 
-.vg-modal-cerrar:hover {
-    background: #e2e8f0;
-}
+    .vg-modal-cerrar:hover {
+        background: #e2e8f0;
+    }
 
 .vg-modal-cuerpo {
     padding: 20px 26px;
@@ -768,60 +1021,625 @@ body.vg-modal-abierto {
     border-radius: 0 0 20px 20px;
 }
 
-@keyframes vg-modal-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes vg-modal-in {
-    from { opacity: 0; transform: translateY(16px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@media (max-width: 576px) {
-    .vg-modal { padding: 0; align-items: flex-end; }
-    .vg-modal-caja { max-height: 92vh; border-radius: 20px 20px 0 0; }
-    .vg-modal-pie { border-radius: 0; }
-}
-
-
-/* =========================================
-   CUADRÍCULA DE MÉDICOS (index y ventana de especialidad)
-   Se acomoda sola: 3 columnas en pantalla grande, 2 en tablet, 1 en celular
-   ========================================= */
-.vg-doctor-grid > .vg-doctor-card {
-    box-sizing: border-box;
-}
-
-.vg-doctor-grid {
-    display: grid;
-    /* máximo 3 columnas; si no caben de 290px, baja a 2 y luego a 1 */
-    grid-template-columns: repeat(auto-fill, minmax(max(290px, calc((100% - 32px) / 3)), 1fr));
-    gap: 16px;
-}
-
-.vg-grid-completa {
-    grid-column: 1 / -1;
-}
-
 .vg-modal .vg-doctor-grid {
     grid-template-columns: repeat(auto-fill, minmax(max(300px, calc((100% - 16px) / 2)), 1fr));
 }
 
-/* Desplegables del buscador con el mismo aspecto que los campos de texto */
-select.vg-field-input.vg-field-select {
-    appearance: none;
-    -webkit-appearance: none;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding-right: 4px;
+@keyframes vg-modal-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
-.vg-field:has(select) {
-    cursor: pointer;
+@keyframes vg-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.vg-field .vg-chevron {
+/* ======================================================
+   SECUENCIA CINEMATOGRÁFICA INICIAL (Scroll Parallax)
+   ====================================================== */
+.vg-cinema-track {
+    position: relative;
+    height: 220vh;
+    width: 100%;
+    background: #ffffff;
+}
+
+.vg-cinema-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vg-cinema-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transform-origin: center center;
+}
+
+    .vg-cinema-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .vg-cinema-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.52) 60%, rgba(15, 23, 42, 0.65) 100%);
+    }
+
+.vg-cinema-hero-copy {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 24px;
+    max-width: 1100px;
+}
+
+.vg-cinema-title {
+    font-size: clamp(3.2rem, 8.5vw, 7.2rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    margin-bottom: 20px;
+    text-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.vg-cinema-sub {
+    font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 640px;
+    margin: 0 auto 28px;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.vg-cinema-greeting {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 10px 24px;
+    margin-bottom: 20px;
+}
+
+    .vg-cinema-greeting .vg-greeting-title {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #ffffff;
+    }
+
+    .vg-cinema-greeting .vg-greeting-sub {
+        margin: 0;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+.vg-scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.vg-cinema-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
     pointer-events: none;
+    padding: 20px;
 }
+
+.vg-masked-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.vg-masked-brand {
+    font-size: clamp(4.8rem, 18vw, 15rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    padding: 0 12px;
+    background-image: linear-gradient(135deg, rgba(6, 95, 70, 0.45), rgba(16, 185, 129, 0.35)), url('../assets/img/medimg.jpg');
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #059669;
+}
+
+.vg-masked-sub {
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 14px;
+    letter-spacing: -0.01em;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 960px) {
+    #listaMedicos .vg-doctor-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 22px;
+    }
+
+    #listaMedicos .vg-doctor-details {
+        border-top: 1px solid #f1f5f9;
+        padding-top: 12px;
+    }
+
+    #listaMedicos .vg-doctor-actions {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .vg-page {
+        padding: 16px 16px 60px;
+        gap: 40px;
+    }
+
+    .search-full-width {
+        padding: 1.5rem 16px;
+    }
+
+        .search-full-width .vg-search-row {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-full-width .vg-field,
+        .search-full-width .vg-field-date {
+            width: 100%;
+            flex: 1 1 auto;
+        }
+}
+
+@media (max-width: 576px) {
+    .vg-modal {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .vg-modal-caja {
+        max-height: 92vh;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .vg-modal-pie {
+        border-radius: 0;
+    }
+
+    .vg-carousel-track .vg-specialty-card {
+        flex: 0 0 250px;
+        min-width: 250px;
+        min-height: 185px;
+        padding: 22px;
+    }
+
+    /* Navbar móvil: que "Registrarse" quede bien adentro con aire */
+    .vg-navbar-pistache {
+        width: 94%;
+        padding: 8px 14px;
+        gap: 8px;
+    }
+
+        .vg-navbar-pistache .vg-brand-tag,
+        .vg-navbar-pistache span[style*="font-size:11px"] {
+            display: none !important;
+        }
+
+        .vg-navbar-pistache a,
+        .vg-navbar-pistache button,
+        .vg-navbar-pistache .btn {
+            font-size: 0.78rem !important;
+            padding: 6px 12px !important;
+            white-space: nowrap !important;
+        }
+
+    /* Paginación: Anterior, números y Siguiente en la misma altura */
+    .vg-pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .vg-page-btn {
+        min-width: 32px;
+        height: 34px;
+        padding: 0 9px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+    }
+
+    .vg-page-info {
+        flex-basis: 100%;
+        text-align: center;
+        margin: 4px 0 0 0;
+        font-size: 0.8rem;
+    }
+}
+
+/* =========================================
+   ESTILOS EXCLUSIVOS DE AGENDAR CITA
+   ========================================= */
+.paso-carrusel {
+    display: none !important;
+    animation: slideFade 0.4s ease-in-out;
+}
+
+    .paso-carrusel.activo {
+        display: block !important;
+    }
+
+@keyframes slideFade {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Efecto Cristal tipo iPhone para Días y Horarios */
+.btn-cristal-item {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    color: #0f172a;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: all 0.22s ease;
+    font-weight: 600;
+}
+
+    .btn-cristal-item:hover:not(:disabled) {
+        background-color: rgba(16, 185, 129, 0.16);
+        border-color: rgba(16, 185, 129, 0.55);
+        color: #065f46;
+        transform: translateY(-2px);
+    }
+
+    .btn-cristal-item.activo {
+        background-color: rgba(16, 185, 129, 0.82) !important;
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.45) !important;
+        color: #ffffff !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 8px 20px rgba(16, 185, 129, 0.3) !important;
+        transform: scale(1.04);
+    }
+
+    .btn-cristal-item:disabled {
+        background-color: rgba(243, 244, 246, 0.45);
+        border: 1px solid transparent;
+        color: #9ca3af;
+        opacity: 0.55;
+        box-shadow: none;
+        cursor: not-allowed;
+    }
+
+/* =========================================
+   PERFIL ESTILO INSTAGRAM + BOTÓN CRISTAL ROJO
+   ========================================= */
+.vg-ig-ring {
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
+}
+
+.vg-ig-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    overflow: hidden;
+    background-color: #ecfdf5;
+    color: #059669;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+
+@media (max-width: 576px) {
+    .vg-ig-avatar {
+        width: 112px;
+        height: 112px;
+        font-size: 2.1rem;
+    }
+}
+
+/* Botón cristal rojo (Eliminar cuenta / Quitar foto) */
+.vg-glass-danger {
+    background: rgba(239, 68, 68, 0.14) !important;
+    color: #b91c1c !important;
+    border: 1px solid rgba(239, 68, 68, 0.32) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), 0 6px 16px rgba(239, 68, 68, 0.12) !important;
+}
+
+    .vg-glass-danger:hover {
+        background: rgba(220, 38, 38, 0.85) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.45) !important;
+        transform: translateY(-2px);
+    }
+
+@media (max-width: 576px) {
+    .vg-ig-avatar {
+        width: 92px;
+        height: 92px;
+        font-size: 1.75rem;
+    }
+}
+
+/* =========================================
+   FOOTER GLOBAL ESTILO VITAGO (CON HOVER EN LETRAS)
+   ========================================= */
+.vg-mega-footer {
+    width: 100%;
+    margin-top: 64px;
+    padding: 64px 20px 36px;
+    background: linear-gradient(180deg, #f0fdf9 0%, #d1fae5 100%);
+    border-top: 1px solid rgba(16, 185, 129, 0.18);
+    text-align: center;
+    overflow: hidden;
+}
+
+.vg-mega-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Marca gigante + ícono */
+.vg-mega-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 2.5vw, 28px);
+    text-decoration: none;
+    user-select: none;
+    margin-bottom: 42px;
+    cursor: pointer;
+}
+
+.vg-mega-logo {
+    width: clamp(48px, 9vw, 110px);
+    height: clamp(48px, 9vw, 110px);
+    color: rgba(5, 150, 105, 0.22);
+    transition: color 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+    flex-shrink: 0;
+}
+
+.vg-mega-brand:hover .vg-mega-logo {
+    color: #10b981;
+    transform: rotate(-8deg) scale(1.06);
+    filter: drop-shadow(0 8px 20px rgba(16, 185, 129, 0.35));
+}
+
+.vg-mega-wordmark {
+    display: inline-flex;
+    font-size: clamp(3.4rem, 12vw, 9rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+/* Cada letra por separado para que resalte al pasar el cursor */
+.vg-mega-letter {
+    display: inline-block;
+    color: rgba(15, 23, 42, 0.14);
+    transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.25s ease;
+}
+
+/* Al pasar el cursor por el nombre completo se iluminan suave */
+.vg-mega-brand:hover .vg-mega-letter {
+    color: rgba(5, 150, 105, 0.45);
+}
+
+/* La letra exacta donde está el cursor resalta al máximo */
+.vg-mega-brand .vg-mega-letter:hover {
+    color: #059669;
+    transform: translateY(-8px) scale(1.06);
+    text-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
+}
+
+/* Línea divisoria sutil */
+.vg-mega-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(5, 150, 105, 0.16);
+    margin-bottom: 24px;
+}
+
+/* Enlaces inferiores */
+.vg-mega-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 22px;
+    margin-bottom: 12px;
+}
+
+    .vg-mega-links a {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #334155;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .vg-mega-links a:hover {
+            color: #059669;
+            text-decoration: underline;
+        }
+
+.vg-mega-copy {
+    font-size: 0.84rem;
+    color: #64748b;
+    margin: 0;
+}
+
+@media (max-width: 576px) {
+    .vg-mega-footer {
+        padding: 44px 16px 28px;
+    }
+
+    .vg-mega-brand {
+        margin-bottom: 28px;
+    }
+
+    .vg-mega-links {
+        gap: 8px 14px;
+    }
+
+        .vg-mega-links a {
+            font-size: 0.82rem;
+        }
+}
+
+/* =========================================
+   FIX 1: BOTÓN BUSCAR EN LA MISMA FILA (DESKTOP)
+   ========================================= */
+.search-full-width .vg-search-row {
+    gap: 0 !important; /* Bootstrap g-3 ya maneja el espaciado */
+}
+
+.search-full-width .vg-field,
+.search-full-width .vg-field-date {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+}
+
+/* =========================================
+   FIX 2: FOOTER CON DEGRADADO REAL EN FONDO Y LETRAS
+   ========================================= */
+.vg-mega-footer {
+    border-top: none !important;
+    background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 35%, #d1fae5 75%, #a7f3d0 100%) !important;
+}
+
+/* Degradado vertical en el ícono (se desvanece hacia abajo) */
+.vg-mega-logo {
+    color: rgba(15, 23, 42, 0.24) !important;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.08) 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+.vg-mega-brand:hover .vg-mega-logo {
+    color: #10b981 !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+/* Degradado vertical en cada letra (gris-menta arriba -> transparente abajo) */
+.vg-mega-letter {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.26) 10%, rgba(16, 185, 129, 0.06) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent !important;
+}
+
+/* Al pasar el cursor por el nombre se iluminan suave */
+.vg-mega-brand:hover .vg-mega-letter {
+    background: linear-gradient(180deg, rgba(5, 150, 105, 0.65) 0%, rgba(16, 185, 129, 0.25) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* La letra exacta bajo el cursor resalta al máximo */
+.vg-mega-brand .vg-mega-letter:hover {
+    background: linear-gradient(180deg, #059669 0%, #10b981 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: translateY(-8px) scale(1.06);
+    filter: drop-shadow(0 8px 18px rgba(16, 185, 129, 0.35));
+}
+
+/* =========================================
+   TARJETAS EN VERDE VITAGO (PERFIL)
+   ========================================= */
+.vg-card-green {
+    background-color: #ecfdf5 !important;
+    border: 1px solid #a7f3d0 !important;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08) !important;
+}
+
+    .vg-card-green .form-control,
+    .vg-card-green .form-select {
+        background-color: #ffffff !important;
+        border: 1px solid rgba(16, 185, 129, 0.22) !important;
+    }
+
+        .vg-card-green .form-control:disabled,
+        .vg-card-green .form-select:disabled,
+        .vg-card-green .form-control[readonly] {
+            background-color: rgba(255, 255, 255, 0.72) !important;
+            color: #334155;
+        }
