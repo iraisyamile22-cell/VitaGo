@@ -6,11 +6,10 @@
     <title>Perfil de Especialista | vitaGo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/indexStyles.css">
+    <link rel="stylesheet" href="/css/indexStyles.css?v=13">
     <script src="js/warningOffline.js"></script>
-    <script src="/js/footer.js"></script>
 </head>
-<body class="bg-light">
+<body class="bg-white">
 
     <!-- Menú dinámico con blur pistache inyectado vía JS -->
     <div id="menu-dinamico"></div>
@@ -27,21 +26,24 @@
             <div class="col-lg-8">
 
                 <!-- Tarjeta de Presentación -->
-                <div class="card border-0 shadow-sm p-4 mb-4 text-center text-md-start">
+                <div class="card vg-card-green rounded-4 p-4 mb-4 text-center text-md-start">
                     <div class="d-flex flex-column flex-md-row align-items-center gap-4">
-                        <div id="fotoMedico" class="rounded-circle shadow-sm bg-success-subtle text-success d-flex align-items-center justify-content-center fw-bold fs-2" style="width: 120px; height: 120px; overflow: hidden; flex-shrink: 0;">…</div>
+                        <div id="fotoMedico" class="rounded-circle shadow-sm bg-white border border-success-subtle text-success d-flex align-items-center justify-content-center fw-bold fs-2" style="width: 120px; height: 120px; overflow: hidden; flex-shrink: 0;">…</div>
                         <div>
-                            <h1 class="h3 fw-bold text-dark mb-1"><span id="nombreMedico">Cargando...</span> <span id="badgeVerificado" class="badge bg-success-subtle text-success border border-success-subtle fs-6 align-middle d-none">✓ Verificado</span></h1>
+                            <h1 class="h3 fw-bold text-dark mb-1">
+                                <span id="nombreMedico">Cargando...</span>
+                                <span id="badgeVerificado" class="badge bg-white text-success border border-success-subtle fs-6 align-middle d-none">✓ Verificado</span>
+                            </h1>
                             <p class="text-secondary small mb-2" id="especialidadMedico"></p>
                             <span class="text-warning small" id="ratingMedico"></span>
 
                             <!-- Estadísticas rápidas -->
                             <div class="row g-2 text-center text-md-start mt-3">
-                                <div class="col-4 border-end">
+                                <div class="col-4 border-end border-success-subtle">
                                     <div class="text-muted x-small">Experiencia</div>
                                     <div class="fw-bold text-dark" id="experienciaMedico">—</div>
                                 </div>
-                                <div class="col-4 border-end px-3">
+                                <div class="col-4 border-end border-success-subtle px-3">
                                     <div class="text-muted x-small">Pacientes</div>
                                     <div class="fw-bold text-dark" id="pacientesMedico">—</div>
                                 </div>
@@ -55,7 +57,7 @@
                 </div>
 
                 <!-- Acerca del médico -->
-                <div class="card border-0 shadow-sm p-4 mb-4">
+                <div class="card vg-card-green rounded-4 p-4 mb-4">
                     <h5 class="fw-bold mb-3">Acerca del especialista</h5>
                     <p class="text-secondary small line-height-relaxed" id="bioMedico"></p>
 
@@ -67,19 +69,20 @@
                 </div>
 
                 <!-- Reseñas de pacientes -->
-                <div class="card border-0 shadow-sm p-4 mb-4">
+                <div class="card vg-card-green rounded-4 p-4 mb-4">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
                         <div>
                             <h5 class="fw-bold mb-0">Reseñas de pacientes</h5>
                             <p class="text-muted small mb-0">Últimas opiniones verificadas</p>
                         </div>
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Ordenar reseñas">
-                            <button type="button" class="btn btn-outline-secondary active" data-orden="recientes">Más recientes</button>
-                            <button type="button" class="btn btn-outline-secondary" data-orden="mejores">Mejor calificadas</button>
+                        <div class="d-flex gap-2" role="group" aria-label="Ordenar reseñas">
+                            <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light px-3 active" data-orden="recientes">Más recientes</button>
+                            <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light px-3" data-orden="mejores">Mejor calificadas</button>
                         </div>
                     </div>
+
                     <!-- Dejar reseña (js/perfil-medico.js lo muestra solo si el paciente ya tuvo cita con este médico) -->
-                    <div id="resena" class="d-none mb-4 p-3 rounded border" style="background: rgba(209, 250, 229, 0.35); scroll-margin-top: 110px;">
+                    <div id="resena" class="d-none mb-4 p-3 rounded-3 bg-white border border-success-subtle" style="scroll-margin-top: 110px;">
                         <form id="formResena" novalidate>
                             <h6 class="fw-bold mb-1">Deja tu reseña</h6>
                             <p class="text-muted small mb-2" id="resenaCitaTexto"></p>
@@ -95,7 +98,7 @@
                             <textarea id="resenaComentario" class="form-control form-control-sm mb-2" rows="3" maxlength="1000" placeholder="¿Cómo fue tu consulta? (opcional)"></textarea>
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="x-small text-muted"><span id="resenaContador">0</span>/1000</span>
-                                <button type="submit" id="btnPublicarResena" class="btn btn-success btn-sm rounded-pill px-4 fw-semibold" style="background-color: #10b981; border: none;">Publicar reseña</button>
+                                <button type="submit" id="btnPublicarResena" class="btn vg-glass-btn vg-glass-green btn-sm px-4 fw-semibold">Publicar reseña</button>
                             </div>
                         </form>
                     </div>
@@ -113,16 +116,16 @@
                 <div class="sticky-top" style="top: 100px;">
 
                     <!-- Tarjeta de Costo y Horarios -->
-                    <div class="card border-0 shadow-sm p-4 mb-4">
+                    <div class="card vg-card-green rounded-4 p-4 mb-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="fw-bold text-dark">Costo y horarios</span>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle">Disponible</span>
+                            <span class="badge bg-white text-success border border-success-subtle">Disponible</span>
                         </div>
                         <div class="mb-3">
                             <div class="text-muted x-small">Consulta</div>
                             <div class="fs-2 fw-bold text-dark" id="precioMedico">—</div>
                         </div>
-                        <hr class="text-muted opacity-25">
+                        <hr class="text-success opacity-25">
                         <div class="mb-3">
                             <div class="fw-bold small mb-2 text-dark">Horarios</div>
                             <div id="listaHorarios"></div>
@@ -133,31 +136,71 @@
                             <div> Tus datos protegidos</div>
                         </div>
                         <div class="d-grid gap-2" id="agendar">
-                            <a href="agendar-cita.html" id="btnAgendar" class="vg-btn vg-btn-primary py-2 fw-bold text-white text-center text-decoration-none" style="border-radius: 8px;">Agendar cita</a>
+                            <a href="agendar-cita.html" id="btnAgendar" class="btn vg-glass-btn vg-glass-green py-2 fw-bold text-center text-decoration-none">Agendar cita</a>
                         </div>
                         <div class="text-center mt-2">
                             <span class="x-small text-muted">Cancelación gratuita hasta 24h antes.</span>
                         </div>
                     </div>
+<<<<<<< HEAD
+=======
+
+                    <!-- Acciones Rápidas -->
+                    <div class="card vg-card-green rounded-4 p-4">
+                        <h6 class="fw-bold mb-3">Acciones rápidas</h6>
+                        <a id="accLlamar" href="#" class="d-flex align-items-center gap-3 mb-3 text-secondary small text-decoration-none">
+                            <div class="bg-white border border-success-subtle p-2 rounded-3"></div>
+                            <div>
+                                <div class="fw-bold text-dark">Llamar</div>
+                                <div class="x-small" id="txtTelefono">Sin teléfono registrado</div>
+                            </div>
+                        </a>
+                        <a id="accMensaje" href="#" class="d-flex align-items-center gap-3 mb-3 text-secondary small text-decoration-none">
+                            <div class="bg-white border border-success-subtle p-2 rounded-3"></div>
+                            <div>
+                                <div class="fw-bold text-dark">Mensaje</div>
+                                <div class="x-small">Envíale un SMS al consultorio</div>
+                            </div>
+                        </a>
+                        <a id="accMapa" href="#" target="_blank" rel="noopener" class="d-flex align-items-center gap-3 text-secondary small text-decoration-none">
+                            <div class="bg-white border border-success-subtle p-2 rounded-3"></div>
+                            <div>
+                                <div class="fw-bold text-dark">Ver en mapa</div>
+                                <div class="x-small">Abrir navegación</div>
+                            </div>
+                        </a>
+                    </div>
+>>>>>>> origin/develop
                 </div>
             </div>
         </div>
 
-        <!-- Footer -->
-        <footer class="vg-footer text-center py-4 mt-4">
-            <p class="vg-footer-brand mb-1">vitaGo</p>
-            <p class="vg-footer-copy text-muted small">© 2026 vitaGo Inc. • Medical appointment platform</p>
-        </footer>
-
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/auth.js"></script>
     <script src="/js/navbar.js"></script>
+    <script src="/js/footer.js"></script>
     <script src="js/perfil-medico.js"></script>
     <style>
-        .vg-estrella { border: none; background: none; font-size: 1.6rem; line-height: 1; color: #cbd5e1; padding: 0 2px; cursor: pointer; transition: transform .1s; }
-        .vg-estrella:hover { transform: scale(1.15); }
-        .vg-estrella.activa { color: #f59e0b; }
+        .vg-estrella {
+            border: none;
+            background: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            color: #cbd5e1;
+            padding: 0 2px;
+            cursor: pointer;
+            transition: transform .1s;
+        }
+
+            .vg-estrella:hover {
+                transform: scale(1.15);
+            }
+
+            .vg-estrella.activa {
+                color: #f59e0b;
+            }
     </style>
 </body>
 </html>

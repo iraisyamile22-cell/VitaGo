@@ -1643,3 +1643,136 @@ body.vg-modal-abierto {
             background-color: rgba(255, 255, 255, 0.72) !important;
             color: #334155;
         }
+
+/* =========================================
+   FIX CALENDARIO EN CELULAR (BOTONES REDONDOS)
+   ========================================= */
+#diasCalendario {
+    --bs-gutter-x: 4px;
+    --bs-gutter-y: 8px;
+}
+
+    #diasCalendario .btn-cristal-item,
+    #diasCalendario button {
+        width: 38px;
+        height: 38px;
+        padding: 0 !important;
+        margin: 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap !important;
+        font-size: 0.88rem;
+        line-height: 1;
+    }
+
+@media (max-width: 576px) {
+    #diasCalendario .btn-cristal-item,
+    #diasCalendario button {
+        width: 34px;
+        height: 34px;
+        font-size: 0.82rem;
+    }
+
+    /* Para que "Disponibilidad" y "< Diciembre 2026 >" no se peguen en celular */
+    #paso-1 .d-flex.justify-content-between {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* =========================================
+   FIX NAVBAR: BOTONES DE CRISTAL + MÓVIL
+   ========================================= */
+.vg-navbar-pistache {
+    box-sizing: border-box;
+}
+
+    /* Efecto cristal para todos los botones dentro del navbar */
+    .vg-navbar-pistache .btn,
+    .vg-navbar-pistache .vg-nav-actions a,
+    .vg-navbar-pistache .vg-nav-actions button {
+        position: relative;
+        overflow: hidden;
+        border-radius: 999px !important;
+        backdrop-filter: blur(14px) saturate(180%);
+        -webkit-backdrop-filter: blur(14px) saturate(180%);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+        .vg-navbar-pistache .btn::before,
+        .vg-navbar-pistache .vg-nav-actions a::before,
+        .vg-navbar-pistache .vg-nav-actions button::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0) 55%);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+    /* Botón claro de cristal ("Iniciar sesión" / secundarios) */
+    .vg-navbar-pistache .btn-light,
+    .vg-navbar-pistache .btn-outline-secondary,
+    .vg-navbar-pistache .vg-btn-outline {
+        background: rgba(255, 255, 255, 0.68) !important;
+        color: #0f172a !important;
+        border: 1px solid rgba(255, 255, 255, 0.85) !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Botón verde de cristal ("Registrarse" / principales) */
+    .vg-navbar-pistache .btn-success,
+    .vg-navbar-pistache .vg-btn-primary {
+        background: rgba(16, 185, 129, 0.82) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.48) !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 6px 18px rgba(16, 185, 129, 0.3) !important;
+    }
+
+/* Ajuste responsivo para que quepa con aire en celular */
+@media (max-width: 576px) {
+    .vg-navbar-pistache {
+        width: calc(100% - 20px) !important;
+        top: 10px !important;
+        padding: 8px 12px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+    }
+
+        .vg-navbar-pistache .vg-brand {
+            gap: 8px !important;
+            min-width: 0;
+        }
+
+        .vg-navbar-pistache .vg-brand-mark {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 10px !important;
+        }
+
+        .vg-navbar-pistache .vg-brand-logo {
+            width: 20px !important;
+            height: 20px !important;
+        }
+
+        .vg-navbar-pistache .vg-brand-name {
+            font-size: 0.98rem !important;
+        }
+
+        .vg-navbar-pistache .vg-nav-actions,
+        .vg-navbar-pistache .d-flex.gap-2 {
+            gap: 6px !important;
+            flex-shrink: 0;
+        }
+
+            .vg-navbar-pistache .btn,
+            .vg-navbar-pistache .vg-nav-actions a,
+            .vg-navbar-pistache .vg-nav-actions button {
+                font-size: 0.75rem !important;
+                padding: 6px 11px !important;
+                height: auto !important;
+                line-height: 1.2 !important;
+                white-space: nowrap !important;
+            }
+}
