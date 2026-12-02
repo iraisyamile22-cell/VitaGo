@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     texto("idiomasMedico", m.idiomas || "Español");
     texto("bioMedico", m.bio || "Este especialista aún no agrega una descripción.");
     texto("precioMedico", formatoMoneda(m.precioConsulta));
-    texto("txtOnline", m.consultaOnline ? "💻 Consulta online disponible" : "🏥 Solo consulta presencial");
+    texto("txtOnline", m.consultaOnline ? " Consulta online disponible" : " Solo consulta presencial");
 
     pintarFoto(m, nombre);
     pintarEspecialidades(m);

@@ -208,7 +208,7 @@ function tarjetaMedico(m, i) {
             </div>
             <div class="vg-doctor-details">
                 <span><svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg> ${escaparHtml(lugar)}</span>
-                <span>${precio}${m.consultaOnline ? " • 🎥 Online" : ""}</span>
+                <span>${precio}${m.consultaOnline ? " • Online" : ""}</span>
             </div>
             <div class="vg-doctor-actions">
                 <button type="button" class="vg-btn vg-btn-primary flex-fill" onclick="agendarCita('${id}')">

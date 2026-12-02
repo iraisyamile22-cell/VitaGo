@@ -23,6 +23,11 @@ const descripcionFormulario = document.getElementById("descripcionFormulario");
 const camposMedico = ["especialidad", "cedula", "precio", "consultorio", "direccion", "ciudad", "horaInicio", "horaFin"]
     .map((id) => document.getElementById(id));
 
+const inputCedula = document.getElementById("cedula");
+inputCedula.addEventListener("input", () => {
+    inputCedula.value = inputCedula.value.replace(/\D/g, "").slice(0, 8);
+});
+
 // Si ya hay sesión no tiene caso registrarse
 if (obtenerUsuario()) window.location.replace("index.html");
 
@@ -142,6 +147,7 @@ async function registrarMedico(contrasena) {
     const diaFin = Number(valor("diaFin"));
     if (diaFin < diaInicio) throw new Error("El día final del horario no puede ser antes del día inicial.");
     if (valor("horaFin") <= valor("horaInicio")) throw new Error("La hora de salida debe ser después de la hora de entrada.");
+    if (!/^\d{7,8}$/.test(valor("cedula"))) throw new Error("La cédula profesional debe tener 7 u 8 dígitos.");
 
     const r = await apiFetch("/api/doctores", {
         method: "POST",

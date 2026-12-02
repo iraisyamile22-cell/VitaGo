@@ -77,7 +77,7 @@ function pintarSesionNavbar() {
     chip.href = destinos[sesion.rol] ?? "editar-perfil.html";
     chip.title = "Ver mi perfil";
     chip.style.cssText = "background:#fff; color:#0f172a; border:1px solid #e2e8f0; border-radius:20px; font-weight:600; padding:6px 16px; font-size:14px; text-decoration:none;";
-    chip.textContent = "👤 " + nombre; // textContent evita inyectar HTML
+    chip.textContent = nombre; // textContent evita inyectar HTML
 
     const salir = document.createElement("button");
     salir.type = "button";
