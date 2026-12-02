@@ -270,9 +270,12 @@
                                         </label>
                                         <input type="text"
                                                class="form-control"
-                                               id="cedula"
-                                               maxlength="20"
-                                               placeholder="Número de cédula">
+                                               placeholder="Ingresa 7 u 8 caracteres"
+                                               inputmode="numeric"
+                                               pattern="\d{7,8}"
+                                               minlength="7"
+                                               maxlength="8"
+                                               title="La cédula profesional debe tener 7 u 8 dígitos">
                                     </div>
                                 </div>
 
