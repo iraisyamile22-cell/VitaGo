@@ -39,10 +39,10 @@
         carrusel.addEventListener('touchend', () => carrusel.classList.remove('is-paused'));
     }
 
-    // 3. Paginación + Aparición progresiva de Especialistas (generados por home.js)
+    // 3. Paginación + Aparición progresiva repetible de Especialistas (generados por home.js)
     const listaMedicos = document.getElementById('listaMedicos');
     const paginacionNav = document.getElementById('paginacionMedicos');
-    const POR_PAGINA = 3; // Cambia este número si quieres más o menos por página
+    const POR_PAGINA = 3;
     let paginaActual = 1;
     let primerMedicoFirma = '';
 
@@ -51,7 +51,8 @@
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
-                    revealObserver.unobserve(entry.target);
+                } else {
+                    entry.target.classList.remove('is-visible');
                 }
             });
         }, { threshold: 0.12 });
@@ -84,6 +85,8 @@
                     revealObserver.observe(card);
                 } else {
                     card.classList.add('vg-page-hidden');
+                    card.classList.remove('is-visible');
+                    revealObserver.unobserve(card);
                 }
             });
 
