@@ -71,8 +71,8 @@ async function cargarMedico() {
 
     const c = medico.consultorios?.[0];
     document.getElementById("lugarMedico").textContent = c
-        ? `📍 ${[c.nombre, c.direccion, c.ciudad].filter(Boolean).join(" • ")}`
-        : "💻 Solo videoconsulta";
+        ? `${[c.nombre, c.direccion, c.ciudad].filter(Boolean).join(" • ")}`
+        : "Solo videoconsulta";
 
     const foto = document.getElementById("fotoMedico");
     if (medico.fotoUrl) {

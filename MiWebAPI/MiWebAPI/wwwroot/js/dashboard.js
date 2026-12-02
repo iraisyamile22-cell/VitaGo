@@ -97,7 +97,7 @@ function pintarProxima(c) {
         : `Tu próxima cita es en ${dias} día${dias === 1 ? "" : "s"}. Revisa los detalles o modifícala.`;
 
     const [estado, clase] = ETIQUETAS_ESTADO[c.estado] ?? [c.estado, "bg-light text-secondary"];
-    const lugar = c.modalidad === "video" ? "💻 Videoconsulta" : [c.consultorio, c.ciudad].filter(Boolean).join(", ");
+    const lugar = c.modalidad === "video" ? "Videoconsulta" : [c.consultorio, c.ciudad].filter(Boolean).join(", ");
 
     caja.innerHTML = `
         <div class="row align-items-center">
