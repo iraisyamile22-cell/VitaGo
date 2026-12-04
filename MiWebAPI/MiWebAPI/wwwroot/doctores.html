@@ -1,0 +1,161 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Doctores - vitaGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/warningOffline.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand mb-0 h1" href="index.html">vitaGo | Administración de Doctores</a>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-light btn-sm" href="index.html">Inicio</a>
+                <button type="button" class="btn btn-light btn-sm" onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <div id="mensaje" class="alert d-none" role="alert"></div>
+
+        <div class="row g-4">
+            <!-- FORMULARIO: crear (POST /api/doctores) o editar (PUT /api/doctores/{id}) -->
+            <section class="col-lg-4">
+                <div class="card shadow-sm sticky-lg-top form-card">
+                    <div class="card-body">
+                        <h2 id="tituloFormulario" class="h4 mb-3">Nuevo doctor</h2>
+                        <form id="formDoctor" novalidate>
+                            <input type="hidden" id="idDoctor" value="">
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre(s)</label>
+                                <input type="text" class="form-control" id="nombre" required maxlength="80">
+                            </div>
+                            <div class="mb-3">
+                                <label for="apellidos" class="form-label">Apellidos</label>
+                                <input type="text" class="form-control" id="apellidos" required maxlength="120">
+                            </div>
+                            <div class="mb-3">
+                                <label for="especialidad" class="form-label">Especialidad principal</label>
+                                <input type="text" class="form-control" id="especialidad" required maxlength="80" placeholder="Ej. Cardiología" list="listaEspecialidades">
+                                <datalist id="listaEspecialidades"></datalist>
+                                <div class="form-text d-none" id="notaEspecialidad">La especialidad no se cambia al editar.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="cedula" class="form-label">Cédula profesional</label>
+                                <input type="text" class="form-control" id="cedula" required maxlength="20">
+                            </div>
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="correo" required maxlength="254">
+                            </div>
+                            <div class="mb-3 solo-nuevo">
+                                <label for="password" class="form-label">Contraseña inicial</label>
+                                <input type="password" class="form-control" id="password" minlength="8" maxlength="72" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+                            </div>
+                            <div class="mb-3">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" id="telefono" maxlength="20" placeholder="Ej. 7711234567">
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label for="precioConsulta" class="form-label">Precio ($)</label>
+                                    <input type="number" class="form-control" id="precioConsulta" required min="0" step="0.01" value="0">
+                                </div>
+                                <div class="col-6">
+                                    <label for="aniosExperiencia" class="form-label">Años exp.</label>
+                                    <input type="number" class="form-control" id="aniosExperiencia" min="0" max="80" value="0">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="idiomas" class="form-label">Idiomas</label>
+                                <input type="text" class="form-control" id="idiomas" maxlength="100" placeholder="Ej. Español, Inglés">
+                            </div>
+                            <div class="mb-3">
+                                <label for="bio" class="form-label">Biografía</label>
+                                <textarea class="form-control" id="bio" rows="2" maxlength="1000" placeholder="Añade una descripción"></textarea>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="consultaOnline">
+                                <label class="form-check-label" for="consultaOnline">Da videoconsultas</label>
+                            </div>
+
+                            <!-- Consultorio y horario: solo al crear (sp_crearDoctor los pide) -->
+                            <fieldset class="solo-nuevo border rounded p-2 mb-3">
+                                <legend class="float-none w-auto px-1 fs-6 mb-0">Consultorio</legend>
+                                <input type="text" class="form-control form-control-sm mb-2" id="consultorio" maxlength="120" placeholder="Nombre de la clínica">
+                                <input type="text" class="form-control form-control-sm mb-2" id="direccionConsultorio" maxlength="200" placeholder="Calle y número">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-7"><input type="text" class="form-control form-control-sm" id="ciudadConsultorio" maxlength="80" placeholder="Ciudad"></div>
+                                    <div class="col-5"><input type="text" class="form-control form-control-sm" id="cpConsultorio" maxlength="10" placeholder="C.P."></div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-6"><label class="form-label small mb-0" for="horaInicio">Entrada (L-V)</label><input type="time" class="form-control form-control-sm" id="horaInicio" value="09:00"></div>
+                                    <div class="col-6"><label class="form-label small mb-0" for="horaFin">Salida (L-V)</label><input type="time" class="form-control form-control-sm" id="horaFin" value="17:00"></div>
+                                </div>
+                            </fieldset>
+
+                            <div class="d-grid gap-2 d-sm-flex">
+                                <button type="submit" id="btnGuardar" class="btn btn-primary flex-grow-1">Guardar</button>
+                                <button type="button" id="btnCancelar" class="btn btn-outline-secondary d-none">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TABLA Y LISTADO -->
+            <section class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-3">
+                            <div>
+                                <h1 class="h3 mb-1">Lista de médicos</h1>
+                                <p class="text-secondary mb-0">Datos sincronizados desde la API de .NET 8 (vitaGo).</p>
+                            </div>
+                            <button id="btnRecargar" class="btn btn-outline-primary align-self-md-start">
+                                Recargar
+                            </button>
+                        </div>
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Buscar</span>
+                            <input id="txtFiltro" type="search" class="form-control"
+                                   placeholder="Nombre, especialidad o correo">
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>Nombre y Apellidos</th>
+                                        <th>Especialidad</th>
+                                        <th>Cédula</th>
+                                        <th>Correo</th>
+                                        <th>Teléfono</th>
+                                        <th>Estado</th>
+                                        <th class="text-end">Precio</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaDoctores"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="sinResultados" class="text-center text-secondary py-4 d-none">
+                            No se encontraron doctores registrados.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/doctores.js"></script>
+</body>
+</html>

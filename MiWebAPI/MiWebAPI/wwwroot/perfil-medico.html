@@ -1,0 +1,178 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perfil de Especialista | vitaGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/indexStyles.css?v=13">
+    <script src="js/warningOffline.js"></script>
+</head>
+<body class="bg-white">
+
+    <!-- Menú dinámico con blur pistache inyectado vía JS -->
+    <div id="menu-dinamico"></div>
+
+    <!-- Margen superior ajustado para que el menú flotante no tape el contenido -->
+    <div class="container vg-page py-4" style="margin-top: 90px;">
+
+        <div id="mensaje" class="alert d-none" role="alert"></div>
+
+        <!-- Contenido principal del Perfil (lo llena js/perfil-medico.js con GET /api/doctores/{id}/perfil) -->
+        <div class="row g-4" id="contenidoPerfil">
+
+            <!-- Columna Izquierda: Información del Doctor -->
+            <div class="col-lg-8">
+
+                <!-- Tarjeta de Presentación -->
+                <div class="card vg-card-green rounded-4 p-4 mb-4 text-center text-md-start">
+                    <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+                        <div id="fotoMedico" class="rounded-circle shadow-sm bg-white border border-success-subtle text-success d-flex align-items-center justify-content-center fw-bold fs-2" style="width: 120px; height: 120px; overflow: hidden; flex-shrink: 0;">…</div>
+                        <div>
+                            <h1 class="h3 fw-bold text-dark mb-1">
+                                <span id="nombreMedico">Cargando...</span>
+                                <span id="badgeVerificado" class="badge bg-white text-success border border-success-subtle fs-6 align-middle d-none">✓ Verificado</span>
+                            </h1>
+                            <p class="text-secondary small mb-2" id="especialidadMedico"></p>
+                            <span class="text-warning small" id="ratingMedico"></span>
+
+                            <!-- Estadísticas rápidas -->
+                            <div class="row g-2 text-center text-md-start mt-3">
+                                <div class="col-4 border-end border-success-subtle">
+                                    <div class="text-muted x-small">Experiencia</div>
+                                    <div class="fw-bold text-dark" id="experienciaMedico">—</div>
+                                </div>
+                                <div class="col-4 border-end border-success-subtle px-3">
+                                    <div class="text-muted x-small">Pacientes</div>
+                                    <div class="fw-bold text-dark" id="pacientesMedico">—</div>
+                                </div>
+                                <div class="col-4 ps-3">
+                                    <div class="text-muted x-small">Idiomas</div>
+                                    <div class="fw-bold text-dark" id="idiomasMedico">—</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acerca del médico -->
+                <div class="card vg-card-green rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold mb-3">Acerca del especialista</h5>
+                    <p class="text-secondary small line-height-relaxed" id="bioMedico"></p>
+
+                    <h6 class="fw-bold mt-4 mb-2">Especialidades</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3" id="listaEspecialidades"></div>
+
+                    <h6 class="fw-bold mt-4 mb-2">Ubicación</h6>
+                    <div id="listaConsultorios" class="d-grid gap-2"></div>
+                </div>
+
+                <!-- Reseñas de pacientes -->
+                <div class="card vg-card-green rounded-4 p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                        <div>
+                            <h5 class="fw-bold mb-0">Reseñas de pacientes</h5>
+                            <p class="text-muted small mb-0">Últimas opiniones verificadas</p>
+                        </div>
+                        <div class="d-flex gap-2" role="group" aria-label="Ordenar reseñas">
+                            <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light px-3 active" data-orden="recientes">Más recientes</button>
+                            <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light px-3" data-orden="mejores">Mejor calificadas</button>
+                        </div>
+                    </div>
+
+                    <!-- Dejar reseña (js/perfil-medico.js lo muestra solo si el paciente ya tuvo cita con este médico) -->
+                    <div id="resena" class="d-none mb-4 p-3 rounded-3 bg-white border border-success-subtle" style="scroll-margin-top: 110px;">
+                        <form id="formResena" novalidate>
+                            <h6 class="fw-bold mb-1">Deja tu reseña</h6>
+                            <p class="text-muted small mb-2" id="resenaCitaTexto"></p>
+                            <select id="resenaCita" class="form-select form-select-sm mb-2 d-none" aria-label="Cita que quieres calificar"></select>
+                            <div class="mb-2" role="radiogroup" aria-label="Calificación">
+                                <button type="button" class="vg-estrella" data-valor="1" aria-label="1 estrella">★</button>
+                                <button type="button" class="vg-estrella" data-valor="2" aria-label="2 estrellas">★</button>
+                                <button type="button" class="vg-estrella" data-valor="3" aria-label="3 estrellas">★</button>
+                                <button type="button" class="vg-estrella" data-valor="4" aria-label="4 estrellas">★</button>
+                                <button type="button" class="vg-estrella" data-valor="5" aria-label="5 estrellas">★</button>
+                                <span id="resenaEtiqueta" class="small text-muted ms-2">Elige de 1 a 5 estrellas</span>
+                            </div>
+                            <textarea id="resenaComentario" class="form-control form-control-sm mb-2" rows="3" maxlength="1000" placeholder="¿Cómo fue tu consulta? (opcional)"></textarea>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="x-small text-muted"><span id="resenaContador">0</span>/1000</span>
+                                <button type="submit" id="btnPublicarResena" class="btn vg-glass-btn vg-glass-green btn-sm px-4 fw-semibold">Publicar reseña</button>
+                            </div>
+                        </form>
+                    </div>
+                    <p id="resenaAviso" class="small text-muted d-none mb-3"></p>
+
+                    <div id="listaResenas"></div>
+                    <div class="text-center mt-3">
+                        <a href="#" id="lnkTodasResenas" class="text-decoration-none small text-success fw-bold d-none">Ver todas las reseñas →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Costos, Horarios y Acciones Rápidas -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 100px;">
+
+                    <!-- Tarjeta de Costo y Horarios -->
+                    <div class="card vg-card-green rounded-4 p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold text-dark">Costo y horarios</span>
+                            <span class="badge bg-white text-success border border-success-subtle">Disponible</span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="text-muted x-small">Consulta</div>
+                            <div class="fs-2 fw-bold text-dark" id="precioMedico">—</div>
+                        </div>
+                        <hr class="text-success opacity-25">
+                        <div class="mb-3">
+                            <div class="fw-bold small mb-2 text-dark">Horarios</div>
+                            <div id="listaHorarios"></div>
+                        </div>
+                        <div class="text-secondary small mb-3">
+                            <div class="mb-1" id="txtOnline"> Consulta online disponible</div>
+                            <div class="mb-1"> Confirmación inmediata</div>
+                            <div> Tus datos protegidos</div>
+                        </div>
+                        <div class="d-grid gap-2" id="agendar">
+                            <a href="agendar-cita.html" id="btnAgendar" class="btn vg-glass-btn vg-glass-green py-2 fw-bold text-center text-decoration-none">Agendar cita</a>
+                        </div>
+                        <div class="text-center mt-2">
+                            <span class="x-small text-muted">Cancelación gratuita hasta 24h antes.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/footer.js"></script>
+    <script src="js/perfil-medico.js"></script>
+    <style>
+        .vg-estrella {
+            border: none;
+            background: none;
+            font-size: 1.6rem;
+            line-height: 1;
+            color: #cbd5e1;
+            padding: 0 2px;
+            cursor: pointer;
+            transition: transform .1s;
+        }
+
+            .vg-estrella:hover {
+                transform: scale(1.15);
+            }
+
+            .vg-estrella.activa {
+                color: #f59e0b;
+            }
+    </style>
+</body>
+</html>
