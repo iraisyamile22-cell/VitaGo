@@ -1,0 +1,105 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel de Paciente | vitaGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="js/warningOffline.js"></script>
+    <link rel="stylesheet" href="css/indexStyles.css?v=8">
+    <link rel="stylesheet" href="css/dashboardStyles.css">
+    <script src="/js/footer.js"></script>
+</head>
+<body class="bg-white">
+
+    <!-- Navbar dinámico (js/navbar.js) -->
+    <div id="menu-dinamico"></div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container-xxl vg-page py-4 mt-5 pt-5">
+
+        <!-- Cabecera de bienvenida -->
+        <header class="mb-2">
+            <span class="text-uppercase small fw-bold tracking-wider" style="color: #059669;" id="saludoPanel">Hola</span>
+            <h1 class="h3 fw-bold text-dark mt-1" id="tituloPanel">Tus citas médicas</h1>
+            <p class="text-secondary small mb-0" id="subtituloPanel">Cargando tus citas...</p>
+        </header>
+
+        <div id="mensaje" class="alert d-none" role="alert"></div>
+
+        <!-- Tarjetas de Resumen (se calculan con GET /api/citas) -->
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="card border shadow-sm p-3 h-100 rounded-4">
+                    <div class="text-muted small">Próximas citas</div>
+                    <div class="fs-3 fw-bold" style="color: #10b981;" id="numProximas">—</div>
+                    <div class="text-muted x-small">Confirmadas a futuro</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card border shadow-sm p-3 h-100 rounded-4">
+                    <div class="text-muted small">Citas realizadas</div>
+                    <div class="fs-3 fw-bold" style="color: #059669;" id="numRealizadas">—</div>
+                    <div class="text-muted x-small">Historial completo</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card border shadow-sm p-3 h-100 rounded-4">
+                    <div class="text-muted small">Canceladas</div>
+                    <div class="fs-3 fw-bold text-warning" id="numCanceladas">—</div>
+                    <div class="text-muted x-small">Por ti o por el médico</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="index.html#medicos" class="card p-3 h-100 text-decoration-none vg-card-nueva-cita">
+                    <div class="small opacity-75">Calendario</div>
+                    <div class="fs-5 fw-bold mt-1">Nueva cita</div>
+                    <div class="x-small opacity-75">Buscar especialista y agendar</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Sección de Próxima Cita -->
+        <section class="card border shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="fw-bold mb-0">Próxima cita</h5>
+                    <div id="accionesProxima" class="d-none d-flex flex-wrap gap-2">
+                        <button type="button" id="btnReprogramar" class="btn btn-sm vg-glass-btn vg-glass-light px-3 fw-semibold">Reprogramar</button>
+                        <button type="button" id="btnCancelarProxima" class="btn btn-sm vg-glass-btn vg-glass-danger px-3 fw-semibold">Cancelar</button>
+                    </div>
+                </div>
+                <div class="border-top pt-3" id="proximaCita">
+                    <p class="text-muted small mb-0">Cargando...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historial de Citas -->
+        <section class="card border shadow-sm rounded-4 mb-4" id="historial">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Todas mis citas</h5>
+                    <a href="#" id="lnkVerTodas" class="vg-link d-none">Ver todas</a>
+                </div>
+                <div class="list-group list-group-flush" id="listaHistorial">
+                    <p class="text-muted small mb-0">Cargando...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-3 border-top mt-2">
+            <p class="fw-bold mb-1" style="color: #0f172a;">vitaGo</p>
+            <p class="text-muted small mb-0">© 2026 vitaGo Inc. • Plataforma de citas médicas</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

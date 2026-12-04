@@ -1,0 +1,154 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reserva tu cita | vitaGo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/indexStyles.css?v=12">
+    <script src="js/warningOffline.js"></script>
+</head>
+<body class="bg-white">
+
+    <!-- Menú dinámico -->
+    <div id="menu-dinamico"></div>
+
+    <div class="container vg-page py-4 mt-5 pt-5">
+
+        <!-- Stepper Visual -->
+        <div class="d-flex align-items-center gap-2 mb-4">
+            <span id="badge-paso-1" class="badge bg-success rounded-circle p-2">1</span>
+            <div class="progress flex-grow-1" style="height: 2px;">
+                <div id="barra-progreso-1" class="progress-bar bg-success" style="width: 100%;"></div>
+            </div>
+            <span id="badge-paso-2" class="badge bg-secondary-subtle text-secondary rounded-circle p-2">2</span>
+            <div class="progress flex-grow-1" style="height: 2px;">
+                <div id="barra-progreso-2" class="progress-bar bg-success" style="width: 0%;"></div>
+            </div>
+            <span id="badge-paso-3" class="badge bg-secondary-subtle text-secondary rounded-circle p-2">3</span>
+        </div>
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 gap-3">
+            <div class="min-w-0">
+                <h1 class="h3 fw-bold text-dark mb-1" id="titulo-paso">Selecciona una fecha</h1>
+                <p class="text-muted small mb-0" id="subtituloMedico">Cargando especialista...</p>
+            </div>
+            <a href="index.html" id="lnkCancelar" class="btn btn-sm vg-glass-btn vg-glass-light px-3 py-2 fw-semibold text-nowrap flex-shrink-0 d-inline-flex align-items-center justify-content-center gap-1">
+                <span>←</span>
+                <span>Cancelar</span>
+            </a>
+        </div>
+
+        <!-- Mensajes (errores de la API, avisos) -->
+        <div id="mensaje" class="alert d-none" role="alert"></div>
+        <div id="avisoReprogramar" class="alert alert-info d-none" role="status">
+            Estás <strong>reprogramando</strong> una cita. Al confirmar la nueva, la anterior se cancelará automáticamente.
+        </div>
+
+        <div class="row g-4">
+            <!-- COLUMNA IZQUIERDA: Card del Doctor -->
+            <div class="col-lg-4">
+                <div class="card vg-card-green rounded-4 p-4 h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div id="fotoMedico" class="rounded-circle shadow-sm bg-white border border-success-subtle text-success d-flex align-items-center justify-content-center fw-bold fs-5" style="width: 65px; height: 65px; overflow: hidden; flex-shrink: 0;">…</div>
+                        <div>
+                            <div class="d-flex align-items-center gap-1 flex-wrap">
+                                <h2 class="h6 fw-bold mb-0" id="nombreMedico">—</h2>
+                                <span id="badgeVerificado" class="badge bg-white text-success border border-success-subtle x-small d-none">Verificado</span>
+                            </div>
+                            <p class="text-muted x-small mb-1" id="especialidadMedico"></p>
+                            <span class="text-warning x-small" id="ratingMedico"></span>
+                        </div>
+                    </div>
+                    <hr class="text-success opacity-25 my-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted small">Precio consulta</span>
+                        <span class="fs-5 fw-bold text-dark" id="precioMedico">—</span>
+                    </div>
+                    <div class="text-muted x-small" id="lugarMedico"></div>
+
+                    <!-- Resumen dinámico que se va llenando -->
+                    <div class="mt-4 p-3 rounded-3 bg-white border border-success-subtle" id="resumen-seleccion" style="display: none;">
+                        <h6 class="fw-bold small mb-2 text-dark">Resumen de tu cita:</h6>
+                        <p class="small mb-1 text-success fw-bold" id="resumen-fecha"></p>
+                        <p class="small mb-0 text-success fw-bold" id="resumen-hora"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: CARRUSEL -->
+            <div class="col-lg-8">
+
+                <!-- PASO 1: CALENDARIO -->
+                <div id="paso-1" class="paso-carrusel activo">
+                    <div class="card vg-card-green rounded-4 p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h6 class="fw-bold mb-0">Disponibilidad</h6>
+                            <div class="d-flex align-items-center gap-1">
+                                <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light d-inline-flex align-items-center justify-content-center p-0" id="btnMesAnterior" style="width: 34px; height: 34px;" aria-label="Mes anterior">&lt;</button>
+                                <span class="fw-bold small px-2 text-nowrap" id="nombreMesEtiqueta"></span>
+                                <button type="button" class="btn btn-sm vg-glass-btn vg-glass-light d-inline-flex align-items-center justify-content-center p-0" id="btnMesSiguiente" style="width: 34px; height: 34px;" aria-label="Mes siguiente">&gt;</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="row text-center text-muted x-small fw-bold mb-2">
+                                <div class="col">L</div><div class="col">M</div><div class="col">X</div>
+                                <div class="col">J</div><div class="col">V</div><div class="col">S</div><div class="col">D</div>
+                            </div>
+                            <!-- Grilla del calendario generada por JS -->
+                            <div class="row text-center g-2" id="diasCalendario"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASO 2: HORARIOS (GET /api/doctores/{id}/slots?fecha=) -->
+                <div id="paso-2" class="paso-carrusel">
+                    <div class="card vg-card-green rounded-4 p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4 gap-2">
+                            <h6 class="fw-bold mb-0">¿A qué hora te gustaría?</h6>
+                            <a href="#" data-ir-paso="1" class="btn btn-sm vg-glass-btn vg-glass-light px-3 text-nowrap flex-shrink-0">← Cambiar día</a>
+                        </div>
+                        <p class="text-muted small mb-3" id="etiquetaFechaSeleccionada"></p>
+                        <div class="d-flex flex-wrap gap-2" id="contenedorHorarios"></div>
+                    </div>
+                </div>
+
+                <!-- PASO 3: CONFIRMAR (POST /api/citas) -->
+                <div id="paso-3" class="paso-carrusel">
+                    <div class="card vg-card-green rounded-4 p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+                            <h6 class="fw-bold mb-0">Último paso</h6>
+                            <a href="#" data-ir-paso="2" class="btn btn-sm vg-glass-btn vg-glass-light px-3 text-nowrap flex-shrink-0">← Cambiar hora</a>
+                        </div>
+
+                        <label class="text-muted small fw-semibold mb-2" for="modalidad">Modalidad</label>
+                        <select id="modalidad" class="form-select mb-3">
+                            <option value="presencial">Presencial en consultorio</option>
+                            <option value="video" disabled>Videoconsulta (no disponible con este médico)</option>
+                        </select>
+
+                        <label class="text-muted small fw-semibold mb-2" for="motivo">¿Cuál es el motivo de tu consulta? (opcional)</label>
+                        <textarea id="motivo" class="form-control mb-4" rows="3" maxlength="1000" placeholder="Ej. Chequeo de rutina, dolor en el pecho..."></textarea>
+
+                        <div class="d-grid">
+                            <button type="button" id="btnConfirmarFinal" class="btn vg-glass-btn vg-glass-green btn-lg py-3 fw-bold">
+                                Confirmar mi cita
+                            </button>
+                        </div>
+                        <p class="text-center x-small text-muted mt-2 mb-0">Cancelación gratuita hasta 24 h antes.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/footer.js"></script>
+    <script src="js/agendar.js"></script>
+</body>
+</html>
